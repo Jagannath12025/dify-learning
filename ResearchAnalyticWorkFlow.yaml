@@ -1,0 +1,254 @@
+app:
+  description: You are AI assistant Take a Topic {{name}} and provide the research
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: ResearchAnalyticWorkFlow
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:1.2.1@402c0004bbbf6bfbafaf348263aa57722bcc02edeef8f1948df80fa9ceb1a5ea
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: en-US
+  description: null
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: ResearchAnalyticWorkFlow
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        knowledge_file_size_limit: 15
+        single_chunk_attachment_limit: 10
+        skill_file_size_limit: 50
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1796710338432-source-1796710597278-target
+      selected: false
+      source: '1796710338432'
+      sourceHandle: source
+      target: '1796710597278'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1796710597278-source-1796710765381-target
+      selected: false
+      source: '1796710597278'
+      sourceHandle: source
+      target: '1796710765381'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1796712306442-source-1796710338432-target
+      source: '1796712306442'
+      sourceHandle: source
+      target: '1796710338432'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4o-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: b6bfe3fb-7345-454a-9996-0b0fdc1cee79
+          role: system
+          text: 'Take topic name {{#1796712306442.topic_name#}}as input and generate
+            history of it '
+        selected: false
+        structured_output_enabled: false
+        title: ResearchAnalytic
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1796710338432'
+      position:
+        x: 1882
+        y: 282
+      positionAbsolute:
+        x: 1882
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1796710338432'
+          - text
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4.1-mini-2025-04-14
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 6ab238ce-ce60-48ee-95a6-42f99111878a
+          role: system
+          text: 'Summarize Research {{#1796710338432.text#}}in within 50 words only '
+        - id: f786a9c7-e125-4f78-bc88-ab0a2d5cd60a
+          role: user
+          text: ''
+        selected: false
+        title: Research Summarizer
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1796710597278'
+      position:
+        x: 2184
+        y: 282
+      positionAbsolute:
+        x: 2184
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1796710597278'
+          - text
+          value_type: string
+          variable: text
+        selected: false
+        title: Research Result
+        type: end
+      height: 88
+      id: '1796710765381'
+      position:
+        x: 2486
+        y: 282
+      positionAbsolute:
+        x: 2486
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        selected: false
+        title: User Input
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: Topic name
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: topic_name
+      height: 109
+      id: '1796712306442'
+      position:
+        x: 1582
+        y: 282
+      positionAbsolute:
+        x: 1582
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -872.8999999999982
+      y: 425.80000000000024
+      zoom: 0.6999999999999993
+  rag_pipeline_variables: []

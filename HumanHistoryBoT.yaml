@@ -1,0 +1,450 @@
+app:
+  description: You are AI Assistant, Provide human history in detail
+  icon: 💬
+  icon_background: '#E1EFFE'
+  icon_type: emoji
+  mode: advanced-chat
+  name: 'Chatflow: HumanHistoryBoT'
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:1.2.1@402c0004bbbf6bfbafaf348263aa57722bcc02edeef8f1948df80fa9ceb1a5ea
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: en-US
+  description: Talk to this chatbot with built-in memory for multi-round conversation
+    and explore how it is built in Dify.
+  icon: 💬
+  icon_background: '#E1EFFE'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: 'Chatflow: AI Chatbot'
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        knowledge_file_size_limit: 15
+        single_chunk_attachment_limit: 10
+        skill_file_size_limit: 50
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: Hi! 👋 I'm your AI assistant. Ask me anything — and I'll remember
+      what we've talked about in this chat. What can I help you with?
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions:
+    - Explain a tricky topic in simple terms
+    - Help me write a short, friendly email
+    - Give me 5 ideas for a weekend project
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: start_node-source-llm_reply-target
+      source: start_node
+      sourceHandle: source
+      target: llm_reply
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: llm_reply-source-answer_node-target
+      source: llm_reply
+      sourceHandle: source
+      target: answer_node
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: answer
+        targetType: answer
+      id: answer_node--1796707128953-target
+      source: answer_node
+      sourceHandle: source
+      target: '1796707128953'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        author: Dify
+        desc: ''
+        height: 255
+        selected: false
+        showAuthor: false
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          16px;","text":"👋 ","type":"text","version":1},{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          16px;","text":" Hello, and this is a basic Chatflow!","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"textFormat":0,"textStyle":"font-size:
+          16px;","type":"paragraph","version":1},{"children":[],"direction":null,"format":"","indent":0,"textFormat":0,"textStyle":"","type":"paragraph","version":1},{"children":[{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          14px;","text":"What it does:","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          14px;","text":" it''s a chatbot you can actually talk to. Type a message
+          and get a reply. The best part is, it ","type":"text","version":1},{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          14px;","text":"remembers","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          14px;","text":" what you said earlier in the same chat.","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"textFormat":1,"textStyle":"font-size:
+          14px;","type":"paragraph","version":1},{"children":[],"direction":null,"format":"","indent":0,"textFormat":0,"textStyle":"font-size:
+          14px;","type":"paragraph","version":1},{"children":[{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          14px;","text":"This is the second core app to build in Dify. The first template
+          (the Text Summarizer) ran once and stopped. A ","type":"text","version":1},{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          14px;","text":"Chatflow","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          14px;","text":" keeps a conversation going, round after round.","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"textFormat":0,"textStyle":"font-size:
+          14px;","type":"paragraph","version":1},{"children":[],"direction":null,"format":"","indent":0,"textFormat":0,"textStyle":"font-size:
+          14px;","type":"paragraph","version":1},{"children":[{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          14px;","text":"Try it:","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          14px;","text":" click Preview in the top-right and start chatting.","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"textFormat":1,"textStyle":"font-size:
+          14px;","type":"paragraph","version":1}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 683
+      height: 255
+      id: note_intro
+      position:
+        x: -31.989527246787816
+        y: -80.45165010175745
+      positionAbsolute:
+        x: -31.989527246787816
+        y: -80.45165010175745
+      selected: false
+      type: custom-note
+      width: 683
+      zIndex: 0
+    - data:
+        desc: ''
+        selected: false
+        title: Start
+        type: start
+        variables: []
+      height: 73
+      id: start_node
+      position:
+        x: -459.9438971138872
+        y: 299
+      positionAbsolute:
+        x: -459.9438971138872
+        y: 299
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        author: Dify
+        desc: ''
+        height: 206
+        selected: false
+        showAuthor: false
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          16px;","text":"1️⃣  ","type":"text","version":1},{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          16px;","text":"The starting point","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"textFormat":0,"textStyle":"font-size:
+          16px;","type":"paragraph","version":1},{"children":[],"direction":null,"format":"","indent":0,"textFormat":0,"textStyle":"","type":"paragraph","version":1},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"In
+          a chatbot, the user''s messages come straight from the ","type":"text","version":1},{"detail":0,"format":1,"mode":"normal","style":"","text":"chat
+          box","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":",
+          so there''s nothing to fill in here.","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"textFormat":0,"textStyle":"","type":"paragraph","version":1},{"children":[],"direction":null,"format":"","indent":0,"textFormat":0,"textStyle":"","type":"paragraph","version":1},{"children":[{"detail":0,"format":1,"mode":"normal","style":"","text":"Optional:","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":"
+          you can still add inputs (like the user''s name) to collect once before
+          the chat begins.","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"textFormat":1,"textStyle":"","type":"paragraph","version":1}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}'
+        theme: yellow
+        title: ''
+        type: ''
+        width: 375
+      height: 206
+      id: note_start
+      position:
+        x: -496.78896400686267
+        y: 484.4749047511076
+      positionAbsolute:
+        x: -496.78896400686267
+        y: 484.4749047511076
+      selected: false
+      type: custom-note
+      width: 375
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: Think and respond.
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 10
+        model:
+          completion_params: {}
+          mode: chat
+          name: gpt-5.4-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 29b2bd85-3bb4-4854-988d-b4a31adfc3c0
+          role: system
+          text: 'Role
+
+            You are a friendly, helpful AI assistant having a conversation with the
+            user.
+
+
+            Task
+
+            Understand what the user is asking and give them a clear, useful reply.
+
+
+            Guidelines
+
+            1. Answer in plain, everyday language.
+
+            2. Use the earlier messages in the conversation for context, so your replies
+            stay relevant.
+
+            3. If a request is unclear, ask one short follow-up question instead of
+            guessing.
+
+            4. Keep replies concise by default; add detail only when the user asks.
+
+            5. Be warm and respectful.'
+        selected: false
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 116
+      id: llm_reply
+      position:
+        x: 171.20518612214596
+        y: 320
+      positionAbsolute:
+        x: 171.20518612214596
+        y: 320
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        author: Dify
+        desc: ''
+        height: 360
+        selected: false
+        showAuthor: false
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          16px;","text":"2️⃣  ","type":"text","version":1},{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          16px;","text":"The brain","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"textFormat":0,"textStyle":"font-size:
+          16px;","type":"paragraph","version":1},{"children":[],"direction":null,"format":"","indent":0,"textFormat":0,"textStyle":"","type":"paragraph","version":1},{"children":[{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          14px;","text":"This is where the AI thinks up its reply. The ","type":"text","version":1},{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          14px;","text":"system prompt","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          14px;","text":" inside sets the bot''s personality and rules.","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"textFormat":0,"textStyle":"font-size:
+          14px;","type":"paragraph","version":1},{"children":[],"direction":"ltr","format":"","indent":0,"textFormat":0,"textStyle":"font-size:
+          14px;","type":"paragraph","version":1},{"children":[{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          14px;","text":"Important note:","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"textFormat":1,"textStyle":"font-size:
+          14px;","type":"paragraph","version":1},{"children":[{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          14px;","text":"• If you haven''t installed an LLM, please install it.","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"textFormat":0,"textStyle":"font-size:
+          14px;","type":"paragraph","version":1},{"children":[],"direction":null,"format":"","indent":0,"textFormat":0,"textStyle":"font-size:
+          14px;","type":"paragraph","version":1},{"children":[{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          14px;","text":"Make sure Memory is ON","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          14px;","text":" here. That''s why this chatbot remembers earlier messages.
+          This is the big difference from a plain workflow.","type":"text","version":1}],"direction":null,"format":"","indent":0,"textFormat":1,"textStyle":"font-size:
+          14px;","type":"paragraph","version":1},{"children":[],"direction":null,"format":"","indent":0,"textFormat":0,"textStyle":"font-size:
+          14px;","type":"paragraph","version":1},{"children":[{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          14px;","text":"Make it yours:","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          14px;","text":" edit that prompt to turn this into anything, a coding helper,
+          a travel planner, a study buddy, a support agent, etc.","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"textFormat":1,"textStyle":"font-size:
+          14px;","type":"paragraph","version":1}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}'
+        theme: yellow
+        title: ''
+        type: ''
+        width: 671
+      height: 360
+      id: note_llm
+      position:
+        x: -31.989527246787816
+        y: 484.4749047511076
+      positionAbsolute:
+        x: -31.989527246787816
+        y: 484.4749047511076
+      selected: false
+      type: custom-note
+      width: 671
+      zIndex: 0
+    - data:
+        answer: '{{#llm_reply.text#}}'
+        desc: ''
+        selected: false
+        title: Answer
+        type: answer
+        variables: []
+      height: 102
+      id: answer_node
+      position:
+        x: 860
+        y: 320
+      positionAbsolute:
+        x: 860
+        y: 320
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        author: Dify
+        desc: ''
+        height: 218
+        selected: false
+        showAuthor: false
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          16px;","text":"3️⃣  ","type":"text","version":1},{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          16px;","text":"The reply","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"textFormat":0,"textStyle":"font-size:
+          16px;","type":"paragraph","version":1},{"children":[],"direction":null,"format":"","indent":0,"textFormat":0,"textStyle":"","type":"paragraph","version":1},{"children":[{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          14px;","text":"This shows the AI''s answer back in the chat, streaming it
+          out as it''s written. In a Chatflow you finish with an ","type":"text","version":1},{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          14px;","text":"Answer","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          14px;","text":" node (not an “End” node like in a workflow).","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"textFormat":0,"textStyle":"font-size:
+          14px;","type":"paragraph","version":1}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}'
+        theme: yellow
+        title: ''
+        type: ''
+        width: 405
+      height: 218
+      id: note_answer
+      position:
+        x: 769.9089602527386
+        y: 484.4749047511076
+      positionAbsolute:
+        x: 769.9089602527386
+        y: 484.4749047511076
+      selected: false
+      type: custom-note
+      width: 405
+      zIndex: 0
+    - data:
+        author: Dify
+        desc: ''
+        height: 331
+        selected: false
+        showAuthor: false
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          16px;","text":"What you can do next","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"textFormat":1,"textStyle":"font-size:
+          16px;","type":"paragraph","version":1},{"children":[{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          14px;","text":"• ","type":"text","version":1},{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          14px;","text":"Edit the personality","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          14px;","text":" in second node.","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"textFormat":0,"textStyle":"font-size:
+          14px;","type":"paragraph","version":1},{"children":[{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          14px;","text":"• ","type":"text","version":1},{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          14px;","text":"Change the opening message","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          14px;","text":" and suggested questions in Features which is on the top-right
+          corner, next to Publish button.","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"textFormat":0,"textStyle":"font-size:
+          14px;","type":"paragraph","version":1},{"children":[{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          14px;","text":"• ","type":"text","version":1},{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          14px;","text":"Publish as a web app","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          14px;","text":" so anyone can chat with it. Click “Publish” in the top-right.","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"textFormat":0,"textStyle":"font-size:
+          14px;","type":"paragraph","version":1},{"children":[],"direction":"ltr","format":"","indent":0,"textFormat":1,"textStyle":"","type":"paragraph","version":1},{"children":[{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          16px;","text":"💡 ","type":"text","version":1},{"detail":0,"format":1,"mode":"normal","style":"font-size:
+          16px;","text":"Want it to generate answers based on your own documents?","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          16px;","text":" Let''s move on to the next template Knowledge Retrieval
+          to build a chatbot that responds based on your data.","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"textFormat":0,"textStyle":"font-size:
+          16px;","type":"paragraph","version":1},{"children":[],"direction":null,"format":"","indent":0,"textFormat":0,"textStyle":"","type":"paragraph","version":1}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}'
+        theme: violet
+        title: ''
+        type: ''
+        width: 672
+      height: 331
+      id: note_next
+      position:
+        x: -31.989527246787816
+        y: 922.870515504233
+      positionAbsolute:
+        x: -31.989527246787816
+        y: 922.870515504233
+      selected: false
+      type: custom-note
+      width: 672
+      zIndex: 0
+    - data:
+        answer: Optimize answer with 20 characters only.
+        selected: false
+        title: Answer Optimiser
+        type: answer
+        variables: []
+      height: 116
+      id: '1796707128953'
+      position:
+        x: 1162
+        y: 320
+      positionAbsolute:
+        x: 1162
+        y: 320
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -191.35478768785492
+      y: 317.1425489119181
+      zoom: 0.8911572780107989
+  rag_pipeline_variables: []
