@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository documents my hands-on exploration of Dify for building LLM-powered applications, conversational assistants, knowledge-based agents and AI workflows. It serves as a practical learning reference and a collection of exported Dify application DSL files.
+This repository documents my hands-on exploration of Dify for building LLM-powered applications, conversational assistants, knowledge-based agents and AI workflows. It serves as a practical learning reference and a collection of original Dify application packages (`.ifpkg`) and their extracted YAML DSL source files.
 
 ## Applications explored
 
@@ -13,6 +13,30 @@ This repository documents my hands-on exploration of Dify for building LLM-power
 | TradeAnalyticAgent | Agent | Research potential intraday stock candidates in the Indian market. |
 | Chatflow: HumanHistoryBoT | Chatflow | Provide detailed information about human history. |
 | Slogan_Generator | Completion | Generate slogans for finance-based companies using a company name. |
+
+## Quick start — Import and run in Dify Cloud
+
+All five applications are available in two formats. Import **either** file for an application, not both (each import creates a new app).
+
+| Application | YAML source / DSL | Original application package |
+| --- | --- | --- |
+| LangChainTeacher | [YAML](./LangChainTeacher.yaml) | [IFPKG](./LangChainTeacher.ifpkg) |
+| ResearchAnalyticWorkFlow | [YAML](./ResearchAnalyticWorkFlow.yaml) | [IFPKG](./ResearchAnalyticWorkFlow.ifpkg) |
+| TradeAnalyticAgent | [YAML](./TradeAnalyticAgent.yaml) | [IFPKG](./TradeAnalyticAgent.ifpkg) |
+| HumanHistoryBoT | [YAML](./HumanHistoryBoT.yaml) | [IFPKG](./Chatflow_%20HumanHistoryBoT.ifpkg) |
+| Slogan_Generator | [YAML](./Slogan_Generator.yaml) | [IFPKG](./Slogan_Generator.ifpkg) |
+
+1. Download the preferred `.ifpkg` or `.yaml` file using the links above (use GitHub's download/raw option, not the HTML preview).
+2. Sign in to [Dify Cloud](https://cloud.dify.ai/) and select your target workspace. You need Editor access or higher.
+3. Navigate to **Studio → Create → Import App** (or **Import DSL File**, depending on the interface version).
+4. Select the local file upload option and upload the downloaded `.ifpkg` or `.yaml` file. Review the import preview if displayed, then confirm the import.
+5. Open the imported application. Install any missing plugins, configure the required model provider and tool credentials, and reconnect any linked knowledge bases.
+6. Use **Test Run**, **Preview** or the application's debugging panel to test it with sample input.
+7. Publish the application if you want to make it available as a web app or API.
+
+**Recommended:** Use `.ifpkg` for application portability and `.yaml` for reviewing prompts, editing DSL and tracking Git changes. Both formats are supported by current Dify import functionality. If an older installation does not accept `.ifpkg`, try the YAML instead, subject to DSL and node compatibility.
+
+See [Dify release notes — portable application packages](https://github.com/langgenius/dify/discussions/44607) and [Dify documentation](https://docs.dify.ai/) for more information.
 
 ## 1. Dify fundamentals
 
@@ -171,47 +195,51 @@ Example questions: What is a LangChain chain? What is a retriever? How does tool
 
 The exact knowledge source, retrieval settings and agent tools are not confirmed by the Studio screenshot.
 
-## 7. Exporting and importing Dify DSL
+## 7. Exporting and importing Dify applications
 
-Dify application DSL exports are generally YAML files containing application configuration. Menu labels can vary by version.
+### File formats
 
-### Export
+| File | Purpose |
+| --- | --- |
+| `.ifpkg` | Original Dify application package. A ZIP-based archive containing the DSL and supported package metadata/resources. |
+| `.yaml` | Human-readable Dify DSL (Domain-Specific Language) containing application settings, prompts, variables, model references and workflow nodes where applicable. |
 
-1. Open an application in Dify Studio.
-2. Open its application menu and select Export DSL.
-3. Save the exported YAML file in the appropriate repository folder.
-4. Inspect the file for credentials, private endpoints, sensitive prompts and personal information before committing.
+The five `.yaml` files in this repository were extracted directly from `app.yaml` inside their corresponding `.ifpkg` packages, without changing the original DSL.
 
-### Import
+### Export from your workspace
 
-1. Open Dify Studio and choose the option to import a DSL file.
-2. Select the exported YAML file.
-3. Install any required plugins and configure model providers, tools and credentials.
-4. Reconnect knowledge bases or external services where necessary.
-5. Test the application before publishing it.
+1. Open the app in Dify Studio.
+2. Choose **Export App** from the application menu (older interfaces may use **Export DSL**).
+3. Save the `.ifpkg` package or YAML DSL if that export option is available.
+4. If you have a package and want its YAML source, open a copy as a ZIP archive, extract `app.yaml` and rename it to match the application name.
+5. Review both formats for secrets or confidential information before committing.
 
-DSL export is not necessarily a complete backup of knowledge documents, credentials, external services or runtime history. Record these dependencies separately without exposing secrets.
+### Import into another workspace
 
-## 8. Recommended repository structure
+Follow the [Quick start](#quick-start--import-and-run-in-dify-cloud) instructions above. Importing an application creates a new app in the selected workspace. For an existing Workflow or Chatflow, use its in-app import option only if you intend to replace its draft configuration.
+
+Application exports are not complete workspace backups. Linked knowledge bases and their documents, model/tool credentials, service API keys and runtime logs are not included as reusable workspace resources. Reconfigure dependencies after import. In particular, reconnect the LangChainTeacher knowledge source and configure the required tools for TradeAnalyticAgent.
+
+Do not export secret environment variable values for public sharing. Review the DSL and package before pushing them to GitHub.
+
+## 8. Repository structure
+
+The following root-level layout keeps each original application package next to its readable YAML source. The file links in the Quick start section assume this structure.
 
 ```text
-dify-ai-learning/
+dify-learning/
 ├── README.md
-├── .gitignore
-├── applications/
-│   ├── completion/
-│   │   └── Slogan_Generator.yml
-│   ├── chatflow/
-│   │   └── HumanHistoryBoT.yml
-│   ├── workflow/
-│   │   └── ResearchAnalyticWorkFlow.yml
-│   └── agents/
-│       ├── TradeAnalyticAgent.yml
-│       └── LangChainTeacher.yml
-└── screenshots/
+├── Chatflow_ HumanHistoryBoT.ifpkg
+├── HumanHistoryBoT.yaml
+├── LangChainTeacher.ifpkg
+├── LangChainTeacher.yaml
+├── ResearchAnalyticWorkFlow.ifpkg
+├── ResearchAnalyticWorkFlow.yaml
+├── Slogan_Generator.ifpkg
+├── Slogan_Generator.yaml
+├── TradeAnalyticAgent.ifpkg
+└── TradeAnalyticAgent.yaml
 ```
-
-This is a proposed layout. Use the actual exported filenames or rename them consistently. The YAML files are to be exported from Dify; they are not generated by this README.
 
 Suggested `.gitignore`:
 
@@ -227,25 +255,28 @@ __pycache__/
 
 ### Commit to GitHub
 
-Create an empty GitHub repository, place this README and the reviewed DSL exports in your local repository, then run:
+Clone the existing repository if you have not already done so:
 
 ```bash
-git init
-git add .
-git diff --cached
-git commit -m "Add Dify AI and agentic AI learning applications"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/dify-ai-learning.git
-git push -u origin main
+git clone https://github.com/Jagannath12025/dify-learning.git
+cd dify-learning
 ```
 
-Replace `YOUR_USERNAME` with your GitHub username. If the repository already exists locally, skip initialization and remote creation as appropriate. Never commit API keys or access tokens.
+Copy the updated README and extracted YAML files into the repository root. Keep the original `.ifpkg` packages. Review the files for sensitive information, then run:
+
+```bash
+git add README.md *.yaml *.ifpkg
+git diff --cached
+git commit -m "Document Dify Cloud import and add YAML source files"
+git push
+```
 
 ## 9. Learning roadmap
 
 - [x] Explore Completion, Chatflow, Workflow and Agent application types.
 - [x] Create five applications in Dify Studio.
-- [ ] Verify exported DSL files and reproducible imports.
+- [x] Extract original YAML DSL from all five application packages.
+- [ ] Verify reproducible imports and runtime execution in Dify Cloud.
 - [ ] Validate knowledge retrieval and grounded answers.
 - [ ] Integrate real-time research tools.
 - [ ] Explore conditional branching, iteration and error handling.
@@ -263,4 +294,4 @@ Replace `YOUR_USERNAME` with your GitHub username. If the repository already exi
 
 ## Documentation status
 
-The five application names, types and objectives are based on the Dify Studio screenshot and the research workflow learning discussion. Detailed configurations, prompts, architecture diagrams and test cases are suggested learning examples, not verified reproductions of the exported DSL files. Update this README after checking the actual exports and successful test runs.
+The original packages and extracted YAML DSL files are the authoritative application configurations. Each extracted YAML was checked against its package’s `app.yaml`. The detailed setups, prompts, diagrams and test cases in this README remain illustrative learning examples. Import and runtime execution in Dify Cloud have not been tested as part of this documentation update. Verify dependencies and test each application after import.
